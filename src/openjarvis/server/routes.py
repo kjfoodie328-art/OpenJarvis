@@ -1248,7 +1248,7 @@ async def list_models(request: Request) -> ModelListResponse:
     # picker lands on whatever the engine happens to list first (e.g. a 1B
     # model) instead of [intelligence] default_model.
     active_model = getattr(request.app.state, "model", "")
-    if active_model and active_model in model_ids:
+    if active_model:
         model_ids = [active_model] + [m for m in model_ids if m != active_model]
 
     return ModelListResponse(
